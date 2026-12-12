@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The argument leaves open the four cases $\\alpha^{2}\\in\\left\\{\\frac{1}{4},\\frac{1}{9},\\frac{2}{15},\\frac{3}{4}\\right\\}.$ It remains open whether the $21$ -term conclusion holds for these ratios. The finite verification tests only the specified family of colorings and intervals, and does not establish that these four ratios are exceptional.",
+      "id": "source-claim",
+      "lean_fragment": "def ramseyExceptionalOneNinth : Prop := euclideanRamseyAvoidance 3 21 (1/3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c02fd7c9c00316361f3166ecfc53a55fb5da9304",
+  "reading": {
+    "en": {
+      "contribution": "The proposition freezes the stated conclusion and its applicable range.",
+      "credit": "The cited paper states the question at this ratio.",
+      "motivation": "Twenty-one-term avoidance at squared ratio one ninth.",
+      "statement": "In every positive dimension, a two-coloring avoids both red unit triples and blue twenty-one-term progressions of spacing one third.",
+      "title": "Twenty-one-term avoidance at squared ratio one ninth"
+    },
+    "zh": {
+      "contribution": "固定原文结论及其适用范围。",
+      "credit": "原论文在所列位置提出这一比值的特例。",
+      "motivation": "平方比为九分之一时的二十一项规避。",
+      "statement": "在每个正维数中，存在双色着色，同时避开红色单位间距三项数列和蓝色间距三分之一的二十一项数列。",
+      "title": "平方比为九分之一时的二十一项规避"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-230306-CFA1-EuclideanRamseyExceptionalOneNinth",
+  "review_scope": {
+    "boundary_cases": "Check positive dimensions and lengths and the endpoints included by each exact source definition.",
+    "correspondence": {
+      "conclusion": "In every positive dimension, a two-coloring avoids both red unit triples and blue twenty-one-term progressions of spacing one third.",
+      "correspondence": "The frozen target is the closed declaration ramseyExceptionalOneNinth.",
+      "definitions": "Progressions are indexed by their finite length. Squared spacings and circular gaps are those in the cited section.",
+      "hypotheses": "Dimensions, lengths, coefficients and range restrictions are quantified explicitly in the proposition.",
+      "reviewer": "site-review-7qUAz91I_53SxP7uOD5N_Ao9eehNfLv5NYgVAoennlU",
+      "scope": "Section 3.3, squared ratio one ninth, page 8",
+      "source_statement": "The argument leaves open the four cases $\\alpha^{2}\\in\\left\\{\\frac{1}{4},\\frac{1}{9},\\frac{2}{15},\\frac{3}{4}\\right\\}.$ It remains open whether the $21$ -term conclusion holds for these ratios. The finite verification tests only the specified family of colorings and intervals, and does not establish that these four ratios are exceptional."
+    },
+    "dependencies": "The admitted Mathlib real, finite-set and Euclidean-space definitions.",
+    "domains": "Dimensions, lengths, coefficients and range restrictions are quantified explicitly in the proposition.",
+    "nonvacuity": "The paper specifies nonempty input ranges for the displayed proposition.",
+    "preparer": "site-publication-c02fd7c9c00316361f3166ecfc53a55fb5da9304",
+    "reviewer": "site-review-7qUAz91I_53SxP7uOD5N_Ao9eehNfLv5NYgVAoennlU",
+    "source_sha256": "10f140539b6044d5f0e8cc8baf9a74286df21a262b78e8865774029db02ff202",
+    "target_digest": "4941d56c0a3ed5898b01f651bcf96b30ee8725d57a9c3c5b09575a7d1b4d5cc8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hei Chun Leung",
+      "Chi Hoi Yip"
+    ],
+    "locator": "Section 3.3, squared ratio one ninth, page 8",
+    "path": "README.md",
+    "prior_credit": "The cited paper states the question at this ratio.",
+    "revision": "c02fd7c9c00316361f3166ecfc53a55fb5da9304",
+    "sha256": "10f140539b6044d5f0e8cc8baf9a74286df21a262b78e8865774029db02ff202"
+  },
+  "source_digest": "10f140539b6044d5f0e8cc8baf9a74286df21a262b78e8865774029db02ff202",
+  "sources": {
+    "README.md": {
+      "sha256": "10f140539b6044d5f0e8cc8baf9a74286df21a262b78e8865774029db02ff202"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef euclideanRamseyAvoidance (redLength blueLength : ℕ) (blueSpacing : ℝ) : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ∃ color : EuclideanSpace ℝ (Fin n) → Bool,\n      (∀ a d, ‖d‖ = 1 → ∃ j : Fin redLength, color (a + j.val • d) = false) ∧\n      (∀ a d, ‖d‖ = blueSpacing → ∃ j : Fin blueLength, color (a + j.val • d) = true)\n\ndef ramseyExceptionalOneNinth : Prop := euclideanRamseyAvoidance 3 21 (1/3)\n\ndef wishpool_target_prop : Prop :=\n  ramseyExceptionalOneNinth\n",
+    "state": "preparing",
+    "target_digest": "4941d56c0a3ed5898b01f651bcf96b30ee8725d57a9c3c5b09575a7d1b4d5cc8"
+  },
+  "target_id": "proposition"
+}
