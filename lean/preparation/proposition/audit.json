@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is the smallest required case. No equality with a nearby spacing is substituted for the fixed one-third spacing.",
+      "clause": "source-claim",
+      "conclusion": "The target expresses the existence of a two-coloring giving red triple and blue twenty-one-term avoidance at this fixed spacing.",
+      "definitions": "The avoidance predicate uses one third as the blue spacing, whose square is one ninth, and unit spacing for red.",
+      "dependencies": "The exact rational spacing is a positive real in EuclideanSpace with its standard norm and scalar multiplication.",
+      "hypotheses": "The dimension must be positive and the blue direction must have exactly the stated norm. The blue length is fixed at twenty-one.",
+      "nonvacuity": "The one-dimensional real line includes unit steps and steps of length one third, so both configurations are present.",
+      "quantifiers": "Each positive dimension is universal and receives a potentially different coloring. All progression base points and common steps are tested.",
+      "scope_and_credit": "The one-ninth case comes from the final paragraph of Leung and Yip's Section 3.3. Their screen leaves it open.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c5ec334fb56ef15413e8d8476d68e5f3db630b5539ab488c096ea73e87864c76",
+  "repository": "lean4human/L4H-20261212-230306-CFA1-EuclideanRamseyExceptionalOneNinth",
+  "reviewer_operation": "site-review-7qUAz91I_53SxP7uOD5N_Ao9eehNfLv5NYgVAoennlU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page 8 lists one ninth as an unresolved squared ratio. The assigned target uses step norm one third and keeps the same red and blue objectives in every positive dimension.",
+  "source_digest": "10f140539b6044d5f0e8cc8baf9a74286df21a262b78e8865774029db02ff202",
+  "target_id": "proposition"
+}
